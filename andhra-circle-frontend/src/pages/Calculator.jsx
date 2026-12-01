@@ -500,7 +500,7 @@ export default function Calculator() {
               <h2 className="calc-brand-title">
                 <span className="font-deltha">JNTU</span> Circle
               </h2>
-              <span className="calc-brand-subtitle">Official Academic Evaluation Portal</span>
+              <span className="calc-brand-subtitle">Resource Hub</span>
             </div>
           </div>
 
