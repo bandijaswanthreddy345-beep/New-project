@@ -377,8 +377,8 @@ function Navbar() {
             src="/jntu-circle-logo.png"
             alt="JNTU Circle Logo"
             className="logo-image"
-            width="48"
-            height="48"
+            width="44"
+            height="44"
             decoding="async"
           />
 

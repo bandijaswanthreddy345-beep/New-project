@@ -71,12 +71,12 @@
 .sidebar-logo-img {
   width: 44px;
   height: 44px;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 239, 179, 0.35);
-  box-shadow: 0 0 14px rgba(217, 167, 38, 0.25);
-  background: #013e37;
-  padding: 2px;
+  border: none;
+  box-shadow: 0 0 14px rgba(203, 213, 225, 0.35);
+  background: transparent;
+  padding: 0;
 }
 
 .sidebar-brand-text {
@@ -1365,12 +1365,12 @@
   .sidebar-logo-img {
     width: 44px;
     height: 44px;
-    object-fit: contain;
+    object-fit: cover;
     border-radius: 50%;
-    border: 1.5px solid rgba(255, 239, 179, 0.35);
-    box-shadow: 0 0 14px rgba(217, 167, 38, 0.25);
-    background: #013e37;
-    padding: 2px;
+    border: none;
+    box-shadow: 0 0 14px rgba(203, 213, 225, 0.35);
+    background: transparent;
+    padding: 0;
   }
 
   .sidebar-brand-text h2 {

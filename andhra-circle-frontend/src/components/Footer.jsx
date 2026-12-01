@@ -27,8 +27,8 @@ function Footer() {
               src="/jntu-circle-logo.png"
               alt="JNTU Circle Logo"
               className="footer-brand-logo"
-              width="46"
-              height="46"
+              width="44"
+              height="44"
               loading="lazy"
               decoding="async"
             />

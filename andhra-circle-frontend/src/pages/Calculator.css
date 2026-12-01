@@ -54,13 +54,14 @@
 }
 
 .calc-page-logo {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 239, 179, 0.5);
-  background: #0d453c;
-  padding: 2px;
-  box-shadow: 0 0 14px rgba(255, 239, 179, 0.3);
+  border: none;
+  background: transparent;
+  padding: 0;
+  box-shadow: 0 0 14px rgba(203, 213, 225, 0.35);
 }
 
 .calc-brand-title {
@@ -1542,8 +1543,8 @@ button:disabled.calc-btn-save-score {
   }
 
   .calc-page-logo {
-    width: 36px !important;
-    height: 36px !important;
+    width: 44px !important;
+    height: 44px !important;
   }
 
   .calc-student-header-card {
