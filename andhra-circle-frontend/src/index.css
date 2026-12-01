@@ -8323,10 +8323,11 @@ textarea:focus-visible {
   width: 100%;
   max-width: 100%;
   margin: 0;
-  padding: 10px 36px;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   box-sizing: border-box;
 }
 
@@ -8335,11 +8336,21 @@ textarea:focus-visible {
   align-items: center;
   gap: 12px;
   cursor: pointer;
+  flex-shrink: 0;
   transition: opacity 0.2s ease;
 }
 
 .notif-header-left:hover {
   opacity: 0.92;
+}
+
+.notif-header-left > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.15;
 }
 
 .notif-page-logo {
@@ -8356,7 +8367,7 @@ textarea:focus-visible {
 .notif-brand-title {
   font-family: 'Montserrat', sans-serif !important;
   color: #ffffff;
-  font-size: 17.5px;
+  font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.02em;
   margin: 0;
@@ -8366,14 +8377,19 @@ textarea:focus-visible {
 .notif-brand-title .font-deltha {
   font-family: 'Montserrat', sans-serif !important;
   color: #ffefb3;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.15;
 }
 
 .notif-brand-subtitle {
   font-family: 'Montserrat', sans-serif !important;
-  font-size: 11px;
+  font-size: 11.5px;
   color: #a8d5cf;
-  font-weight: 600;
-  letter-spacing: 0.4px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  margin-top: 2px;
+  line-height: 1.2;
   white-space: nowrap;
   display: block;
 }
@@ -8381,6 +8397,8 @@ textarea:focus-visible {
 .notif-header-right {
   display: flex;
   align-items: center;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .notif-header-close-btn {
