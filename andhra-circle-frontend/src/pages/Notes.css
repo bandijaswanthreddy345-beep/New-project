@@ -74,7 +74,7 @@
   object-fit: cover;
   border-radius: 50%;
   border: none;
-  box-shadow: 0 0 14px rgba(203, 213, 225, 0.35);
+  box-shadow: 0 0 14px rgba(217, 167, 38, 0.28);
   background: transparent;
   padding: 0;
 }
@@ -1368,7 +1368,7 @@
     object-fit: cover;
     border-radius: 50%;
     border: none;
-    box-shadow: 0 0 14px rgba(203, 213, 225, 0.35);
+    box-shadow: 0 0 14px rgba(217, 167, 38, 0.28);
     background: transparent;
     padding: 0;
   }
