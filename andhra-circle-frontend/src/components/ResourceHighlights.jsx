@@ -15,15 +15,15 @@ const RESOURCES = [
     ),
   },
   {
-    path: "/papers",
-    title: "Question Papers",
-    description: "Practice for better results",
-    className: "resource-highlight-papers",
+    path: "/lab-programs",
+    title: "Lab Programs",
+    description: "Practical records & code",
+    className: "resource-highlight-labs",
     icon: (
       <>
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <path d="M14 2v6h6M8 13h8M8 17h5" />
-        <path d="m16 16 1.5 1.5L21 14" />
+        <path d="M9 3h6" />
+        <path d="M10 3v6l-4.5 7.6A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-3.4L14 9V3" />
+        <path d="M8.5 14h7" />
       </>
     ),
   },
