@@ -102,7 +102,7 @@ async function createSampleStudyMaterialPdf() {
       title: '4. RESOURCES & ACCESS',
       lines: [
         '• Complete unit-wise lecture notes, previous question papers, and manuals are available on JNTU Circle.',
-        '• For any syllabus clarification or study inquiries, visit https://new-project-cyan.vercel.app'
+        '• For any syllabus clarification or study inquiries, visit https://jntucircle.com'
       ]
     }
   ];
