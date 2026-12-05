@@ -101,12 +101,74 @@ function PageSkeleton() {
   );
 }
 
+const DEFAULT_SEO = {
+  title: "JNTU Circle — Academic Resource Hub",
+  description:
+    "JNTU Circle is a centralized academic platform for JNTUA & JNTUK students to access R23 notes, lab programs, syllabus, notifications, and SGPA/CGPA calculators.",
+};
+
+const ROUTE_SEO = {
+  "/": DEFAULT_SEO,
+  "/notes": {
+    title: "JNTU R23 Notes — CSE, AIML, ECE, EEE, ME, CE | JNTU Circle",
+    description:
+      "Download unit-wise JNTUA R23 lecture notes and handwritten study materials for CSE, AIML, ECE, EEE, Mechanical, and Civil Engineering.",
+  },
+  "/lab-programs": {
+    title: "JNTU Lab Programs & Manuals | JNTU Circle",
+    description:
+      "Access JNTUA R23 laboratory manuals, practical experiment code, and viva guides across all engineering branches.",
+  },
+  "/syllabus": {
+    title: "JNTU R23 Syllabus & Course Structure | JNTU Circle",
+    description:
+      "Official JNTUA R23 B.Tech syllabus, subject codes, credits, and curriculum details for all semesters.",
+  },
+  "/papers": {
+    title: "JNTU Question Papers | JNTU Circle",
+    description:
+      "Browse previous semester and mid-term examination question papers for JNTU engineering branches.",
+  },
+  "/notifications": {
+    title: "JNTUA Exam Notifications & Circulars | JNTU Circle",
+    description:
+      "Latest JNTUA & JNTUK examination notifications, timetables, results, and academic circulars.",
+  },
+  "/cgpa-calculator": {
+    title: "JNTU R23 CGPA Calculator | JNTU Circle",
+    description:
+      "Calculate your JNTU R23 B.Tech CGPA accurately across all semesters with branch-specific subject credits.",
+  },
+  "/sgpa-calculator": {
+    title: "JNTU R23 SGPA Calculator | JNTU Circle",
+    description:
+      "Calculate your JNTU R23 semester SGPA instantly with official credit weights and grades.",
+  },
+  "/search": {
+    title: "Search Notes, Labs & Syllabus | JNTU Circle",
+    description:
+      "Search JNTUA R23 notes, lab programs, syllabus, and notifications on JNTU Circle.",
+  },
+};
+
 function App() {
   // Every page change starts at the top; otherwise a short page opened from
   // a long scrolled list shows up as a blank white screen.
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    const seo = ROUTE_SEO[pathname] || DEFAULT_SEO;
+    document.title = seo.title;
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", seo.description);
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+      canonical.setAttribute("href", `https://jntucircle.com${cleanPath}`);
+    }
   }, [pathname]);
 
   // Fast background prefetch of core resources & warm up backend
