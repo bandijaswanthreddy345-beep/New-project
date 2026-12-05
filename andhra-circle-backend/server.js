@@ -190,8 +190,8 @@ const envOrigins = (process.env.CORS_ORIGINS || "")
   .filter(Boolean);
 
 const defaultAllowedOrigins = [
-  "https://new-project-cyan.vercel.app",
-  "https://new-project-6ocfi8tth-bandijaswanthreddy345-beep.vercel.app",
+  "https://jntucircle.com",
+  "https://www.jntucircle.com",
   "http://localhost:5173",
   "http://localhost:3000",
   "http://localhost:5000",

@@ -310,10 +310,10 @@ exports.forgotPassword = async (req, res) => {
 
     // Determine frontend base URL:
     // 1. If request origin is a public web origin (e.g. *.vercel.app, custom domain), use it
-    // 2. Otherwise use FRONTEND_URL (default: https://new-project-cyan.vercel.app)
+    // 2. Otherwise use FRONTEND_URL (default: https://jntucircle.com)
     // IMPORTANT: Never use localhost in email links, because users read emails on mobile devices
     // where localhost will fail with ERR_CONNECTION_REFUSED.
-    let frontendBase = process.env.FRONTEND_URL || "https://new-project-cyan.vercel.app";
+    let frontendBase = process.env.FRONTEND_URL || "https://jntucircle.com";
     if (
       req.headers.origin &&
       !req.headers.origin.includes("localhost") &&
@@ -322,7 +322,7 @@ exports.forgotPassword = async (req, res) => {
       frontendBase = req.headers.origin;
     }
     if (!frontendBase || frontendBase.includes("localhost") || frontendBase.includes("127.0.0.1")) {
-      frontendBase = "https://new-project-cyan.vercel.app";
+      frontendBase = "https://jntucircle.com";
     }
     resetUrl = `${frontendBase.replace(/\/+$/, "")}/reset-password/${resetToken}`;
 
