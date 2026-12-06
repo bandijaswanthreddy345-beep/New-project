@@ -364,8 +364,8 @@ exports.forgotPassword = async (req, res) => {
           link: resetUrl,
           reset_link: resetUrl,
           resetUrl: resetUrl,
-          company_name: "Andhra Circle",
-          app_name: "Andhra Circle",
+          company_name: "JNTU Circle",
+          app_name: "JNTU Circle",
         },
         {
           publicKey,
