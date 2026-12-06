@@ -57,6 +57,13 @@ function StudentProfile() {
   });
 
   useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      navigate("/login", { replace: true });
+    }
+  }, [navigate, authUser]);
+
+  useEffect(() => {
     const handleAuth = () => {
       try {
         const raw = localStorage.getItem("user");

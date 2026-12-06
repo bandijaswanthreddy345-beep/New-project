@@ -151,6 +151,14 @@ const ROUTE_SEO = {
   },
 };
 
+function RequireAuth({ children }) {
+  const token = typeof localStorage !== "undefined" ? localStorage.getItem("token") : null;
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+  return children;
+}
+
 function App() {
   // Every page change starts at the top; otherwise a short page opened from
   // a long scrolled list shows up as a blank white screen.
@@ -213,8 +221,8 @@ function App() {
           {/* =========================
               STUDENT PROFILE
           ========================== */}
-          <Route path="/profile" element={<StudentProfile />} />
-          <Route path="/student-profile" element={<StudentProfile />} />
+          <Route path="/profile" element={<RequireAuth><StudentProfile /></RequireAuth>} />
+          <Route path="/student-profile" element={<RequireAuth><StudentProfile /></RequireAuth>} />
 
           {/* =========================
               QUESTION PAPERS
