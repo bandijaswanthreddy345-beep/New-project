@@ -267,7 +267,7 @@ function Login() {
         )}
 
         {/* Login Form */}
-        <form className="login-form-inner" onSubmit={handleSubmit}>
+        <form className="login-form-inner" onSubmit={handleSubmit} autoComplete="off">
           {/* Email Address */}
           <div className="login-field-group">
             <label className="login-field-label" htmlFor="login-email">
@@ -295,7 +295,7 @@ function Login() {
                 className="login-text-input"
                 value={form.email}
                 onChange={handleChange}
-                autoComplete="email"
+                autoComplete="off"
                 required
               />
             </div>
@@ -328,7 +328,7 @@ function Login() {
                 className="login-text-input login-password-input"
                 value={form.password}
                 onChange={handleChange}
-                autoComplete="current-password"
+                autoComplete="new-password"
                 required
               />
               <button
