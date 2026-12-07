@@ -63,7 +63,7 @@ exports.getDashboardStats = async (req, res) => {
       registeredViewers: 0,
     };
 
-    const recentViewers = recentVisitorsRaw.map((v) => ({
+    const liveViewers = recentVisitorsRaw.map((v) => ({
       _id: v._id,
       visitorId: v.visitorId,
       viewCount: v.viewCount || 1,
@@ -82,6 +82,37 @@ exports.getDashboardStats = async (req, res) => {
         : null,
     }));
 
+    // Include existing registered users who visited before PortalVisitor tracking was added
+    const trackedUserIds = await PortalVisitor.distinct("userId", {
+      userId: { $ne: null },
+    });
+    const trackedSet = new Set(trackedUserIds.map((id) => String(id)));
+
+    const historicalAccountViewers = accounts
+      .filter((u) => !trackedSet.has(String(u._id)))
+      .map((u) => ({
+        _id: `hist_${u._id}`,
+        visitorId: `account_${u._id}`,
+        viewCount: 1,
+        lastPath: "/",
+        deviceType: "Account History",
+        firstViewedAt: u.createdAt,
+        lastViewedAt: u.updatedAt || u.createdAt,
+        account: {
+          _id: u._id,
+          name: u.name,
+          email: u.email,
+          role: u.role,
+          createdAt: u.createdAt,
+        },
+      }));
+
+    const recentViewers = [...liveViewers, ...historicalAccountViewers]
+      .sort((a, b) => new Date(b.lastViewedAt || 0) - new Date(a.lastViewedAt || 0))
+      .slice(0, 100);
+
+    const historicalCount = Math.max(0, users - trackedSet.size);
+
     res.json({
       users,
       notes,
@@ -90,9 +121,9 @@ exports.getDashboardStats = async (req, res) => {
       notifications,
       labPrograms,
       portalViews: {
-        totalViews: aggStats.totalViews || 0,
-        uniqueVisitors: aggStats.uniqueVisitors || 0,
-        registeredViewers: aggStats.registeredViewers || 0,
+        totalViews: (aggStats.totalViews || 0) + historicalCount,
+        uniqueVisitors: (aggStats.uniqueVisitors || 0) + historicalCount,
+        registeredViewers: (aggStats.registeredViewers || 0) + historicalCount,
         todayVisitors: todayVisitors || 0,
       },
       recentViewers,
