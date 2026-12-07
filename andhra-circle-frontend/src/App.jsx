@@ -193,12 +193,18 @@ function App() {
     }
 
     // Record portal visit (skip admin/dashboard routes)
-    if (!pathname.startsWith("/dashboard") && !pathname.startsWith("/admin")) {
-      API.post("/analytics/portal-view", {
-        visitorId: getOrCreateVisitorId(),
-        path: pathname || "/",
-      }).catch(() => {});
-    }
+    const recordVisit = () => {
+      if (!pathname.startsWith("/dashboard") && !pathname.startsWith("/admin")) {
+        API.post("/analytics/portal-view", {
+          visitorId: getOrCreateVisitorId(),
+          path: pathname || "/",
+        }).catch(() => {});
+      }
+    };
+
+    recordVisit();
+    window.addEventListener("authChanged", recordVisit);
+    return () => window.removeEventListener("authChanged", recordVisit);
   }, [pathname]);
 
   // Fast background prefetch of core resources & warm up backend

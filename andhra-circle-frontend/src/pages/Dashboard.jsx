@@ -30,11 +30,34 @@ function Dashboard() {
 
   useEffect(() => {
     fetchStats();
+
+    const intervalId = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        fetchStats({ silent: true });
+      }
+    }, 15000);
+
+    const handleFocus = () => {
+      if (document.visibilityState === "visible") {
+        fetchStats({ silent: true });
+      }
+    };
+
+    window.addEventListener("focus", handleFocus);
+    document.addEventListener("visibilitychange", handleFocus);
+
+    return () => {
+      clearInterval(intervalId);
+      window.removeEventListener("focus", handleFocus);
+      document.removeEventListener("visibilitychange", handleFocus);
+    };
   }, []);
 
-  const fetchStats = async () => {
+  const fetchStats = async ({ silent = false } = {}) => {
     try {
-      setLoadingStats(true);
+      if (!silent) {
+        setLoadingStats(true);
+      }
       const res = await API.get("/dashboard/stats");
 
       setStats({
