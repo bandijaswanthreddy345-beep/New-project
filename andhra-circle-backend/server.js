@@ -447,6 +447,7 @@ apiRouter.use("/lab-programs", require("./routes/labProgramRoutes"));
 apiRouter.use("/comments", commentRoutes);
 apiRouter.use("/user-materials", require("./routes/userMaterialRoutes"));
 apiRouter.use("/chat", require("./routes/chatRoutes"));
+apiRouter.use("/analytics", require("./routes/analyticsRoutes"));
 apiRouter.use("/dashboard", auth, dashboardRoutes);
 apiRouter.use("/users", auth, userRoutes);
 apiRouter.use("/audit-logs", auth, auditRoutes);

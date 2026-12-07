@@ -1,5 +1,6 @@
 import { useEffect, lazy, Suspense } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import API from "./api/api";
 import { prefetchHomeResources } from "./utils/resourceCache";
 
 // Home is loaded synchronously for fastest Initial Paint
@@ -151,6 +152,19 @@ const ROUTE_SEO = {
   },
 };
 
+function getOrCreateVisitorId() {
+  if (typeof localStorage === "undefined") return "ssr-visitor";
+  let id = localStorage.getItem("jntu_visitor_id");
+  if (!id) {
+    id =
+      typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `v_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+    localStorage.setItem("jntu_visitor_id", id);
+  }
+  return id;
+}
+
 function RequireAuth({ children }) {
   const token = typeof localStorage !== "undefined" ? localStorage.getItem("token") : null;
   if (!token) {
@@ -176,6 +190,14 @@ function App() {
     if (canonical) {
       const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
       canonical.setAttribute("href", `https://jntucircle.com${cleanPath}`);
+    }
+
+    // Record portal visit (skip admin/dashboard routes)
+    if (!pathname.startsWith("/dashboard") && !pathname.startsWith("/admin")) {
+      API.post("/analytics/portal-view", {
+        visitorId: getOrCreateVisitorId(),
+        path: pathname || "/",
+      }).catch(() => {});
     }
   }, [pathname]);
 

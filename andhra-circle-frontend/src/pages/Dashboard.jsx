@@ -15,7 +15,18 @@ function Dashboard() {
     syllabus: 0,
     notifications: 0,
     labPrograms: 0,
+    portalViews: {
+      totalViews: 0,
+      uniqueVisitors: 0,
+      registeredViewers: 0,
+      todayVisitors: 0,
+    },
+    recentViewers: [],
+    accounts: [],
   });
+  const [viewerTab, setViewerTab] = useState("viewers");
+  const [viewerSearch, setViewerSearch] = useState("");
+  const [loadingStats, setLoadingStats] = useState(true);
 
   useEffect(() => {
     fetchStats();
@@ -23,6 +34,7 @@ function Dashboard() {
 
   const fetchStats = async () => {
     try {
+      setLoadingStats(true);
       const res = await API.get("/dashboard/stats");
 
       setStats({
@@ -32,11 +44,59 @@ function Dashboard() {
         syllabus: res.data.syllabus || 0,
         notifications: res.data.notifications || 0,
         labPrograms: res.data.labPrograms || 0,
+        portalViews: res.data.portalViews || {
+          totalViews: 0,
+          uniqueVisitors: 0,
+          registeredViewers: 0,
+          todayVisitors: 0,
+        },
+        recentViewers: Array.isArray(res.data.recentViewers) ? res.data.recentViewers : [],
+        accounts: Array.isArray(res.data.accounts) ? res.data.accounts : [],
       });
     } catch (err) {
       console.log("Dashboard Stats Error:", err);
+    } finally {
+      setLoadingStats(false);
     }
   };
+
+  const formatDateTime = (iso) => {
+    if (!iso) return "—";
+    try {
+      return new Date(iso).toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    } catch {
+      return "—";
+    }
+  };
+
+  const searchQ = viewerSearch.trim().toLowerCase();
+  const filteredViewers = stats.recentViewers.filter((v) => {
+    if (!searchQ) return true;
+    const name = v.account?.name || "guest visitor";
+    const email = v.account?.email || "";
+    const path = v.lastPath || "";
+    return (
+      name.toLowerCase().includes(searchQ) ||
+      email.toLowerCase().includes(searchQ) ||
+      path.toLowerCase().includes(searchQ) ||
+      (v.deviceType || "").toLowerCase().includes(searchQ)
+    );
+  });
+
+  const filteredAccounts = stats.accounts.filter((u) => {
+    if (!searchQ) return true;
+    return (
+      (u.name || "").toLowerCase().includes(searchQ) ||
+      (u.email || "").toLowerCase().includes(searchQ) ||
+      (u.role || "").toLowerCase().includes(searchQ)
+    );
+  });
 
   const handleLogout = () => {
     logoutStudentProfile();
@@ -159,6 +219,169 @@ function Dashboard() {
             </div>
           </div>
 
+          {/* Total Portal Views */}
+
+          <div className="dashboard-stat-card">
+            <div className="dashboard-stat-icon">
+              👁️
+            </div>
+
+            <div>
+              <h3>{stats.portalViews.totalViews}</h3>
+              <p>Total Portal Views</p>
+            </div>
+          </div>
+
+          {/* Unique Visitors */}
+
+          <div className="dashboard-stat-card">
+            <div className="dashboard-stat-icon">
+              🌐
+            </div>
+
+            <div>
+              <h3>{stats.portalViews.uniqueVisitors}</h3>
+              <p>Unique Portal Visitors</p>
+            </div>
+          </div>
+
+          {/* Active Last 24h */}
+
+          <div className="dashboard-stat-card">
+            <div className="dashboard-stat-icon">
+              ⚡
+            </div>
+
+            <div>
+              <h3>{stats.portalViews.todayVisitors}</h3>
+              <p>Active Visitors (24h)</p>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* =========================
+          PORTAL VIEWERS & USER ACCOUNTS
+      ========================== */}
+
+      <section className="dashboard-section">
+
+        <div className="dashboard-viewers-header">
+          <div>
+            <h2>Portal Viewers &amp; User Accounts</h2>
+            <p className="dashboard-viewers-sub">
+              {stats.portalViews.uniqueVisitors} unique visitors ({stats.portalViews.registeredViewers} logged-in accounts) • {stats.users} registered accounts
+            </p>
+          </div>
+          <button
+            type="button"
+            className="dashboard-refresh-btn"
+            onClick={fetchStats}
+            disabled={loadingStats}
+          >
+            {loadingStats ? "Refreshing..." : "🔄 Refresh"}
+          </button>
+        </div>
+
+        <div className="dashboard-viewers-controls">
+          <div className="dashboard-viewers-tabs">
+            <button
+              type="button"
+              className={`dashboard-tab-btn ${viewerTab === "viewers" ? "active" : ""}`}
+              onClick={() => setViewerTab("viewers")}
+            >
+              Portal Viewers ({stats.recentViewers.length})
+            </button>
+            <button
+              type="button"
+              className={`dashboard-tab-btn ${viewerTab === "accounts" ? "active" : ""}`}
+              onClick={() => setViewerTab("accounts")}
+            >
+              User Accounts ({stats.accounts.length})
+            </button>
+          </div>
+
+          <input
+            type="text"
+            className="dashboard-viewer-search"
+            placeholder="Search by name, email, role, or page..."
+            value={viewerSearch}
+            onChange={(e) => setViewerSearch(e.target.value)}
+          />
+        </div>
+
+        <div className="dashboard-table-wrap">
+          {viewerTab === "viewers" ? (
+            filteredViewers.length === 0 ? (
+              <div className="dashboard-empty-state">
+                {loadingStats ? "Loading portal visitors..." : "No portal visitors recorded yet."}
+              </div>
+            ) : (
+              <table className="dashboard-table">
+                <thead>
+                  <tr>
+                    <th>User / Visitor</th>
+                    <th>Account Email</th>
+                    <th>Role / Type</th>
+                    <th>Views</th>
+                    <th>Last Page</th>
+                    <th>Device</th>
+                    <th>Last Active</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredViewers.map((v) => (
+                    <tr key={v._id || v.visitorId}>
+                      <td className="dashboard-cell-strong">
+                        {v.account ? v.account.name : `Guest (${String(v.visitorId).slice(0, 8)})`}
+                      </td>
+                      <td>{v.account ? v.account.email : "Not signed in"}</td>
+                      <td>
+                        <span className={`dashboard-role-badge ${v.account ? v.account.role : "guest"}`}>
+                          {v.account ? v.account.role : "guest"}
+                        </span>
+                      </td>
+                      <td>{v.viewCount}</td>
+                      <td className="dashboard-cell-mono">{v.lastPath || "/"}</td>
+                      <td>{v.deviceType || "Desktop"}</td>
+                      <td>{formatDateTime(v.lastViewedAt)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )
+          ) : filteredAccounts.length === 0 ? (
+            <div className="dashboard-empty-state">
+              {loadingStats ? "Loading user accounts..." : "No matching user accounts found."}
+            </div>
+          ) : (
+            <table className="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Joined On</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredAccounts.map((u) => (
+                  <tr key={u._id}>
+                    <td className="dashboard-cell-strong">{u.name}</td>
+                    <td>{u.email}</td>
+                    <td>
+                      <span className={`dashboard-role-badge ${u.role}`}>
+                        {u.role}
+                      </span>
+                    </td>
+                    <td>{formatDateTime(u.createdAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </div>
 
       </section>
